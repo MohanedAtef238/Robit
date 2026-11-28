@@ -254,6 +254,13 @@ Paginated grid of installed applications that can be launched straight from the 
 |---|---|
 | ![Home dashboard](screenshots/home-dashboard.png) | ![App launcher](screenshots/app-launcher.png) |
 
+### UI Automation (precision targeting)
+When the selection trigger fires, the FlaUI helper finds the six interactable elements nearest the cursor in whatever app is underneath and draws a numbered tag on each. Robit's **Select Target** picker then shows matching cards. Here Calculator gets `5` and then `8` without a direct click on either button. (In the recording the trigger and the card choices came from the overlay's keyboard and mouse shortcuts, standing in for the eyebrow raise and the jaw clench.)
+
+![UI Automation highlighting and invoking Calculator buttons](screenshots/ui-automation.gif)
+
+![UI Automation target picker over Calculator](screenshots/ui-automation.png)
+
 ### Opening UI (profile/setup screen)
 ![Opening UI](screenshots/openingUI.png)
 
