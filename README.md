@@ -2,6 +2,10 @@
 
 Robit is a low-cost, multimodal Windows operating-system wrapper that fuses **eye-gaze tracking**, **EMG-based jaw-clench triggers**, and **computer-vision eyebrow-raise detection** into a single, hands-free computer control system. Gaze provides continuous, low-effort cursor positioning across the whole screen, a deliberate jaw clench (captured by a custom ESP32-C3 EMG headband) acts as an instantaneous click, and an eyebrow raise activates a localized UI-snapping grid for high-precision selection on dense interfaces. The system runs as a transparent, click-through overlay on top of any Windows application, requiring no driver installation or modifications to the underlying software.
 
+<p align="center">
+  <img src="screenshots/home-dashboard.gif" alt="Robit's home dashboard opening over the Windows desktop" width="720">
+</p>
+
 ---
 
 ## Table of Contents
@@ -223,6 +227,32 @@ The wearable bridge requires **two ESP32-C3 boards** (a Sender on the headband, 
 ---
 
 ## Screenshots / Demo
+
+> The overlay captures below were recorded from a Windows player build running on a real desktop. The Unity window is fully transparent, so everything except Robit's own UI is the live Windows desktop underneath.
+
+### Intro Cinematic
+![Intro cinematic](screenshots/intro-cinematic.gif)
+
+### Overlay on the Desktop
+The mascot sits in the corner of the screen on top of any application. Selecting the flower fans out the main button panel (Back/Forward macros, Home, Switch Apps, Settings), with a label for each button.
+
+| Idle overlay | Opening the button panel |
+|---|---|
+| ![Robit overlay on the Windows desktop](screenshots/overlay-desktop.png) | ![Opening the overlay button panel](screenshots/overlay-menu.gif) |
+
+### Home Control Dashboard
+Clock and weather, display scale, brightness and volume, reminders, and "Ask Robit", shown over a blurred copy of the desktop.
+
+![Home dashboard opening](screenshots/home-dashboard.gif)
+
+### App Launcher ("Switch Apps")
+Paginated grid of installed applications that can be launched straight from the overlay.
+
+![App launcher](screenshots/app-launcher.gif)
+
+| Home dashboard | App launcher |
+|---|---|
+| ![Home dashboard](screenshots/home-dashboard.png) | ![App launcher](screenshots/app-launcher.png) |
 
 ### Opening UI (profile/setup screen)
 ![Opening UI](screenshots/openingUI.png)
