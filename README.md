@@ -2,6 +2,10 @@
 
 Robit is a low-cost, multimodal Windows operating-system wrapper that fuses **eye-gaze tracking**, **EMG-based jaw-clench triggers**, and **computer-vision eyebrow-raise detection** into a single, hands-free computer control system. Gaze provides continuous, low-effort cursor positioning across the whole screen, a deliberate jaw clench (captured by a custom ESP32-C3 EMG headband) acts as an instantaneous click, and an eyebrow raise activates a localized UI-snapping grid for high-precision selection on dense interfaces. The system runs as a transparent, click-through overlay on top of any Windows application, requiring no driver installation or modifications to the underlying software.
 
+<p align="center">
+  <img src="screenshots/demo/home-dashboard.gif" alt="Robit's home dashboard opening over the Windows desktop" width="720">
+</p>
+
 ---
 
 ## Table of Contents
@@ -25,6 +29,8 @@ Robit is a low-cost, multimodal Windows operating-system wrapper that fuses **ey
     - [UI Element Snapping (precision targeting)](#ui-element-snapping-precision-targeting)
     - [Overlay UI](#overlay-ui)
   - [Screenshots / Demo](#screenshots--demo)
+    - [Robit in Action](#robit-in-action)
+    - [Design \& Hardware](#design--hardware)
 
 ---
 
@@ -224,20 +230,91 @@ The wearable bridge requires **two ESP32-C3 boards** (a Sender on the headband, 
 
 ## Screenshots / Demo
 
-### Opening UI (profile/setup screen)
-![Opening UI](screenshots/openingUI.png)
+### Robit in Action
 
-### Widget Menu (time, weather, display, reminders, "Ask Robit")
-![Widget Menu](screenshots/widget%20menu.jpeg)
+All captures were recorded from the Windows build running on a live desktop. Robit's window is fully transparent and click-through, so everything outside its own UI is the real Windows desktop underneath.
 
-### EMG Headband Prototype
-| View 1 | View 2 |
-|--------|--------|
-| ![Headband Front](screenshots/headband_final1.png) | ![Headband Back](screenshots/headband_final2.png) |
+<table>
+  <tr>
+    <td width="40%" align="center"><img src="screenshots/demo/button-panel.gif" alt="Opening the button panel from the flower and hovering each button" width="260"></td>
+    <td width="60%">
+      <b>Overlay &amp; button panel</b><br><br>
+      The mascot rests in the corner of the screen, above whatever app is open. Selecting the flower on its head fans out the main panel:
+      <ul>
+        <li><b>Back / Forward</b>: navigation macros</li>
+        <li><b>Home</b>: the control dashboard</li>
+        <li><b>Switch Apps</b>: the app launcher</li>
+        <li><b>Settings</b>: exit or close the overlay</li>
+      </ul>
+      Every button shows a label on hover, and selecting the flower again folds the panel away.
+    </td>
+  </tr>
+</table>
 
-### "Robit" Mascot — Shading & Shape Keys
-| Shaded Model | Shape Keying | Shape Keys |
-|---|---|---|
-| ![Shaded Robit](screenshots/shaded%20robit.jpeg) | ![Shape Keying](screenshots/shape%20keying.png) | ![Shape Keys](screenshots/shape%20keys.png) |
+<table>
+  <tr>
+    <th width="50%">Home control dashboard</th>
+    <th width="50%">App launcher ("Switch Apps")</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="screenshots/demo/home-dashboard.gif" alt="Home dashboard opening over a blurred desktop" width="420"></td>
+    <td align="center"><img src="screenshots/demo/app-launcher.gif" alt="Paging through installed apps in the launcher" width="420"></td>
+  </tr>
+  <tr>
+    <td>Clock and weather, display scale, brightness and volume, reminders, and "Ask Robit", shown over a blurred copy of the desktop.</td>
+    <td>A paginated grid of installed applications, each launchable straight from the overlay.</td>
+  </tr>
+</table>
+
+#### UI Automation (precision targeting)
+
+<p align="center">
+  <img src="screenshots/demo/ui-automation.gif" alt="UI Automation highlighting the six nearest Calculator buttons and invoking 5 then 8" width="720">
+</p>
+
+The FlaUI helper finds the six interactable elements nearest the cursor in the app underneath and tags each with a number. Robit's **Select Target** picker shows matching cards, and choosing a card invokes that element: here Calculator gets `5`, then `8`, without either button being clicked directly. In the recording, the overlay's keyboard and mouse shortcuts stand in for the eyebrow raise and the jaw clench.
+
+#### Intro cinematic
+
+<p align="center">
+  <img src="screenshots/demo/intro-cinematic.gif" alt="Robit intro cinematic" width="720">
+</p>
+
+### Design & Hardware
+
+<table>
+  <tr>
+    <th width="50%">Opening UI (profile / setup)</th>
+    <th width="50%">Widget menu design</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="screenshots/openingUI.png" alt="Opening UI" width="420"></td>
+    <td align="center"><img src="screenshots/widget%20menu.jpeg" alt="Widget menu design" width="420"></td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <th width="50%">EMG headband (front)</th>
+    <th width="50%">EMG headband (back)</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="screenshots/headband_final1.png" alt="EMG headband prototype, front" width="420"></td>
+    <td align="center"><img src="screenshots/headband_final2.png" alt="EMG headband prototype, back" width="420"></td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <th width="33%">Mascot shading</th>
+    <th width="33%">Shape keying</th>
+    <th width="33%">Shape keys</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="screenshots/shaded%20robit.jpeg" alt="Shaded Robit mascot" width="270"></td>
+    <td align="center"><img src="screenshots/shape%20keying.png" alt="Shape keying" width="270"></td>
+    <td align="center"><img src="screenshots/shape%20keys.png" alt="Shape keys" width="270"></td>
+  </tr>
+</table>
 
 ---
